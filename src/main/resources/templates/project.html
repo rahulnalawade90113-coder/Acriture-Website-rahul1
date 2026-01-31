@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Projects</title>
+</head>
+<body>
+    <h1>Our Projects</h1>
+    <div th:each="project : ${projects}">
+        <h2 th:text="${project.title}"></h2>
+        <p th:text="${project.name}"></p>
+        <img th:src="@{'/static/projects/' + ${project.image}}" 
+             style="max-width: 300px;">
+    </div>
+</body>
+</html>

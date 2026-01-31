@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Architects</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Banner Section */
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+        }
+        
+        /* Image Styling with Blackish Shadow */
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(50%); /* Adds a dark overlay effect */
+        }
+        
+        /* Overlay */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 30%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 50px;
+            color: white;
+        }
+        
+        /* Text Box with Half Inside & Half Outside Effect */
+        .text-box {
+            display: inline-block;
+            padding: 10px 15px;
+            border: 3px solid white;
+            font-size: 20px;
+            font-weight: bold;
+            position: relative;
+            background: rgba(0, 0, 0, 0.6); /* Semi-transparent black */
+            margin-left: 4em;
+            margin-top: 25px;
+            width: 350px;
+        }
+        
+        /* Adjusting Text for Half Inside, Half Outside */
+        .text-box::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 5px;
+            top: 100%;
+            width: 100%;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            margin-top: 15px;
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            margin-left: 100px;
+        }
+        
+        /* contct */
+        /* Contact Section */
+        .contact-section {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 50px;
+        }
+        
+        /* Contact Card */
+        .contact-card {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            width: 300px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+            transition: 0.3s;
+        }
+        
+        /* Hover Effect */
+        .contact-card:hover {
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.9);
+            transform: translateY(-5px);
+        }
+        
+        /* Icon Styling */
+        .icon {
+            background: #8c7b5b;
+            color: white;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            font-size: 24px;
+        }
+        
+        /* Headings */
+        h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* Text */
+        p {
+            font-size: 14px;
+            color: #555;
+        }
+        
+        /* Links */
+        .contact-card a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .contact-card a:hover {
+            color: #8c7b5b;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contact-section {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        /* Contact Section */
+        /* Responsive */
+@media (max-width: 900px) {
+    .contact-section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .text-box {
+        margin-left: 2em; /* Adjust margin for smaller screens */
+        width: auto; /* Allow text-box to take up more width */
+    }
+
+    .breadcrumb {
+        margin-left: 50px; /* Adjust breadcrumb margin */
+    }
+
+    .overlay {
+        width: 50%; /* Make overlay wider on smaller screens if needed */
+        padding-left: 20px; /* Adjust overlay padding */
+    }
+}
+
+@media (max-width: 600px) {
+    .overlay {
+        width: 70%; /* Make overlay even wider on very small screens */
+    }
+
+    .text-box {
+        margin-left: 1em; /* Further adjust text-box margin */
+        font-size: 18px; /* Decrease font size for very small screens */
+    }
+
+    .text-box::after {
+        font-size: 18px; /* Decrease font size for the pseudo-element */
+    }
+
+    .breadcrumb {
+        font-size: 18px; /* Decrease breadcrumb font size */
+        margin-left: 20px; /* Further adjust breadcrumb margin */
+    }
+}
+        </style>
+        
+</head>
+<body>
+
+   <!-- Navbar -->
+    <header>
+      <nav class="navbar">
+            <div class="logo">
+                <a href="home.html" title="AR Architects" class="logo-link">
+                    <img src="images/company.webp" alt="AR Architects Logo" class="normal-logo">
+                    <span class="logo-text">AR Architects Company</span>
+                </a>                       
+            </div>
+            <ul class="nav-links">
+                <li><a href="/home" class="active">Home</a></li>
+                
+                <!-- About Us Dropdown -->
+                <li class="dropdown">
+                    <a href="#">About Us ▾</a>
+                    <ul class="dropdown-menu">
+                       <li><a href="/about">Company Profile</a></li>
+                        <li><a href="/ourteam">Our Team</a></li>
+                        <li><a href="/ourachievements">Our Achievements</a></li>
+                    </ul>
+                </li>
+        
+                <!-- Services Dropdown -->
+                <li class="dropdown">
+                    <a href="#">Services ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/ourachievements">Architecture</a></li>
+                        <li><a href="/InteriorDesignServices">Interior Design</a></li>
+                    </ul>
+                </li>
+        
+                <li><a href="/projects">Projects</a></li>
+                <li><a href="/contact">Contact Us</a></li>
+            </ul>
+            <a href="/contactform" class="quote-btn">Get a Quote</a>
+        </nav>
+    </header>
+    <!-- Navbar -->
+
+<!-- Banner Section -->
+<div class="banner">
+    <img src="images/home1 (2).webp" alt="Office Design Banner">
+    <div class="overlay">
+        <div class="text-box">
+            <h2>Inspired design for people</h2>
+        </div>
+        <p class="breadcrumb">Home » Contact Us</p>
+    </div>
+</div>
+
+
+<!-- contact -->
+
+<div class="contact-section" th:each="contact : ${contacts}">
+    <div class="contact-card">
+        <div class="icon">
+            <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <h3>ADDRESS</h3>
+        <p th:text="${contact.address}">Address</p>
+    </div>
+
+    <div class="contact-card">
+        <div class="icon">
+            <i class="fas fa-phone-alt"></i>
+        </div>
+        <h3>CONTACT US</h3>
+        <p><strong>+91 </strong><a th:text="${contact.mobileNumber}">Mobile Number</a></p>
+    </div>
+
+    <div class="contact-card">
+        <div class="icon">
+            <i class="fas fa-envelope"></i>
+        </div>
+        <h3>EMAIL</h3>
+        <p><a th:text="${contact.email}">Email</a></p>
+    </div>
+</div>
+
+<!-- contact -->
+
+<!-- Footer -->
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-left" th:each="contact, iterStat : ${contacts}">
+                <img src="images/company.webp" alt="PG Architects Logo" class="footer-logo">
+                <p class="address"   th:text="${contact.address}">>
+                  Address
+                </p>
+                <p class="contact">
+                    <strong>+91 </strong> <a href="tel:+917387167775" class="contact-link" th:text="${contact.mobileNumber}">Mobile Number</a> <br>
+                    <a th:text="${contact.email}">E-mail</a>                    
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Company Profile</a></li>
+                    <li><a href="#">Our Experts</a></li>
+                    <li><a href="#">Projects</a></li>
+                    <li><a href="#">Architectural Services</a></li>
+                    <li><a href="#">Interior Design Services</a></li>
+                    <li><a href="#">Our Achievements</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Enquiry</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-projects">
+                <h3>Projects</h3>
+                <div class="project-images">
+                     <img src="images/Project (1).webp" alt="Project 1" class="arch-services__gallery-img">
+                        <img src="images/Project (2).webp" alt="Project 2" class="arch-services__gallery-img">
+                        <img src="images/Project (3).webp" alt="Project 3" class="arch-services__gallery-img">
+                        <img src="images/Project (4).webp" alt="Project 4" class="arch-services__gallery-img">
+                        <img src="images/Project (5).webp" alt="Project 5" class="arch-services__gallery-img">
+                        <img src="images/Project (6).webp" alt="Project 6" class="arch-services__gallery-img">
+                        <img src="images/Project (7).webp" alt="Project 7" class="arch-services__gallery-img">
+                        <img src="images/Project (8).webp" alt="Project 8" class="arch-services__gallery-img">
+                        <img src="images/Project (2).webp" alt="Project 2" class="arch-services__gallery-img">
+                        <img src="images/Project (3).webp" alt="Project 3" class="arch-services__gallery-img">
+                        <img src="images/Project (4).webp" alt="Project 4" class="arch-services__gallery-img">
+                        <img src="images/Project (5).webp" alt="Project 5" class="arch-services__gallery-img">
+                        <img src="images/Project (6).webp" alt="Project 6" class="arch-services__gallery-img">
+                        <img src="images/Project (7).webp" alt="Project 7" class="arch-services__gallery-img">
+                        <img src="images/Project (8).webp" alt="Project 8" class="arch-services__gallery-img">
+                        <img src="images/Project (4).webp" alt="Project 4" class="arch-services__gallery-img">
+                </div>
+            </div>
+
+           <div class="footer-map">
+                <h3>Find Us</h3>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.265588856342!2d73.9145564154167!3d18.562068287384868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c147b8b3a3bf%3A0x6f7fdcc8e4d6c77e!2sPhoenix%20Marketcity%20Pune!5e0!3m2!1sen!2sin!4v1625069812407!5m2!1sen!2sin" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>Designed by: RBN | Hosted by: PBD | Promoted by: GID</p>
+        <div class="social-icons1">
+            <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="youtube"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</footer>
+<!-- Footer -->
+   <!-- Social Icons -->
+   <div class="social-icons">
+    <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#" class="youtube"><i class="fab fa-youtube"></i></a>
+</div>
+
+
+    <script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>
